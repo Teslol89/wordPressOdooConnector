@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![Odoo](https://img.shields.io/badge/Odoo-16.0-714B67?style=for-the-badge&logo=odoo&logoColor=white)
-![WooCommerce](https://img.shields.io/badge/WooCommerce-REST_API-96588A?style=for-the-badge&logo=woocommerce&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge&logo=copyright&logoColor=white)
-![Version](https://img.shields.io/badge/Version-1.06082025-blue?style=for-the-badge&logo=semver&logoColor=white)
+[![Odoo](https://img.shields.io/badge/Odoo-16.0-714B67?style=for-the-badge&logo=odoo&logoColor=white)](https://www.odoo.com/)
+[![WooCommerce](https://img.shields.io/badge/WooCommerce-REST_API-96588A?style=for-the-badge&logo=woocommerce&logoColor=white)](https://woocommerce.github.io/woocommerce-rest-api-docs/)
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge&logo=copyright&logoColor=white)](#-copyright-y-licencia)
+[![Version](https://img.shields.io/badge/Version-1.06082025-blue?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/Teslol89/woocommerce-lego/releases)
 
 </div>
 
