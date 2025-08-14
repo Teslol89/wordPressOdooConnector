@@ -1,3 +1,65 @@
+# 🧱 WooCommerce Lego - Documentación Técnica
+
+<div align="center">
+
+![Odoo](https://img.shields.io/badge/Odoo-16.0-714B67?style=for-the-badge&logo=odoo&logoColor=white)
+![WooCommerce](https://img.shields.io/badge/WooCommerce-REST_API-96588A?style=for-the-badge&logo=woocommerce&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge&logo=copyright&logoColor=white)
+![Version](https://img.shields.io/badge/Version-1.06082025-blue?style=for-the-badge&logo=semver&logoColor=white)
+
+</div>
+
+---
+
+## 📋 Información del Módulo
+
+| 🏷️ Campo | 📝 Valor |
+|----------|----------|
+| **📦 Nombre** | WooCommerce Lego |
+| **🔢 Versión** | 1.06082025 |
+| **👨‍💻 Autores** | David Carreres Gómez aka "Byborax" 🎯 <br> Juan Marcos Cobas Verdeguer aka "Teslol" 🚀 |
+| **⚖️ Licencia** | Propietaria - Todos los derechos reservados |
+| **🔧 Compatibilidad** | Odoo 16 Community Edition |
+| **🏪 Categoría** | eCommerce |
+| **🌐 Plataformas** | WordPress + WooCommerce ↔️ Odoo 16 |
+
+---
+
+## 🚀 Descripción General
+
+**WooCommerce Lego** es un módulo de integración bidireccional entre **WooCommerce (WordPress)** y **Odoo 16 Community** que permite:
+
+- ✅ **Sincronización de productos** (con metadatos personalizados e imágenes)
+- 📦 **Sincronización de pedidos** de ventas y órdenes de entrega
+- 👥 **Sincronización de clientes** y direcciones de entrega
+- 📊 **Gestión de stock** en tiempo real
+- 🎥 **Gestión de videos** con metadatos personalizados
+- 📈 **Dashboard de estadísticas** y monitoreo
+
+---
+
+## 📚 Tabla de Contenidos
+
+- [🏗️ Arquitectura del Módulo](#️-arquitectura-del-módulo)
+- [🗄️ Modelos de Datos](#️-modelos-de-datos)
+- [🔧 Wizards](#-wizards)
+- [🌐 API de WooCommerce](#-api-de-woocommerce)
+- [🗺️ Mapeo de Metadatos](#️-mapeo-de-metadatos)
+- [🖼️ Gestión de Imágenes](#️-gestión-de-imágenes)
+- [🎥 Gestión de Videos](#-gestión-de-videos)
+- [📝 Logging y Debugging](#-logging-y-debugging)
+- [⚠️ Manejo de Errores](#️-manejo-de-errores)
+- [🎨 Vistas y UI](#-vistas-y-ui)
+- [🔒 Permisos y Seguridad](#-permisos-y-seguridad)
+- [⏰ Cron Jobs y Automatización](#-cron-jobs-y-automatización)
+- [👨‍💻 Configuración de Desarrollo](#-configuración-de-desarrollo)
+- [🧪 Testing y QA](#-testing-y-qa)
+- [🔮 Mejoras Futuras](#-mejoras-futuras)
+
+---
+
+
 # WooCommerce Lego - Documentación Técnica
 
 **Versión del módulo:** 1.06082025  
