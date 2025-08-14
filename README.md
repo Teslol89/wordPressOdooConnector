@@ -1,4 +1,4 @@
-# 🧱 WooCommerce Lego - Documentación Técnica
+# 🧱 WooCommerce Lego ─ Documentación Técnica
 
 <div align="center">
 
@@ -12,75 +12,74 @@
 
 ---
 
-## 📋 Información del Módulo
+## 📋 Información del módulo
 
 | 🏷️ Campo | 📝 Valor |
 |----------|----------|
 | **📦 Nombre** | WooCommerce Lego |
 | **🔢 Versión** | 1.06082025 |
-| **👨‍💻 Autores** | David Carreres Gómez aka "Byborax" 🎯 <br> Juan Marcos Cobas Verdeguer aka "Teslol" 🚀 |
-| **⚖️ Licencia** | Propietaria - Todos los derechos reservados |
+| **👨‍💻 Autores** | David Carreres Gómez “Byborax” 🎯<br>Juan Marcos Cobas Verdeguer “Teslol” 🚀 |
+| **⚖️ Licencia** | Propietaria – Todos los derechos reservados |
 | **🔧 Compatibilidad** | Odoo 16 Community Edition |
 | **🏪 Categoría** | eCommerce |
 | **🌐 Plataformas** | WordPress + WooCommerce ↔️ Odoo 16 |
 
 ---
 
-## 🚀 Descripción General
+## 🚀 Descripción general
 
 **WooCommerce Lego** es un módulo de integración bidireccional entre **WooCommerce (WordPress)** y **Odoo 16 Community** que permite:
 
-- ✅ **Sincronización de productos** (con metadatos personalizados e imágenes)
-- 📦 **Sincronización de pedidos** de ventas y órdenes de entrega
-- 👥 **Sincronización de clientes** y direcciones de entrega
-- 📊 **Gestión de stock** en tiempo real
-- 🎥 **Gestión de videos** con metadatos personalizados
-- 📈 **Dashboard de estadísticas** y monitoreo
+- ✅ Sincronización de productos (metadatos, imágenes y 🎥 videos)  
+- 📦 Sincronización de pedidos y órdenes de entrega  
+- 👥 Sincronización de clientes y direcciones  
+- 📊 Gestión de stock en tiempo real  
+- 📈 Dashboard de estadísticas y monitorización  
 
 ---
 
-## 📚 Tabla de Contenidos
-
-- [🏗️ Arquitectura del Módulo](#️-arquitectura-del-módulo)
-- [🗄️ Modelos de Datos](#️-modelos-de-datos)
-- [🔧 Wizards](#-wizards)
+## 📚 Tabla de contenidos
+- [🏗️ Arquitectura del módulo](#-arquitectura-del-módulo)
+  - [📁 Estructura de archivos](#-estructura-de-archivos)
+  - [🔗 Dependencias](#-dependencias)
+- [🗄️ Modelos de datos](#-modelos-de-datos)
+  - [🧩 WooCommerceLego (woocommerce.lego)](#-woocommercelego-woocommercelego)
+  - [🛒 SaleOrder (extensión)](#-saleorder-extensión)
+  - [📦 OrdenesEntregas (extensión)](#-ordenesentregas-extensión)
+  - [👤 ResPartner (extensión)](#-respartner-extensión)
+- [🧙‍♂️ Wizards](#-wizards)
+  - [📤 ExportarProductosWizard](#-exportarproductoswizard)
+  - [📥 ImportarProductosWizard](#-importarproductoswizard)
+  - [🔄 SincronizarProductosWizard](#-sincronizarproductoswizard)
 - [🌐 API de WooCommerce](#-api-de-woocommerce)
-- [🗺️ Mapeo de Metadatos](#️-mapeo-de-metadatos)
-- [🖼️ Gestión de Imágenes](#️-gestión-de-imágenes)
-- [🎥 Gestión de Videos](#-gestión-de-videos)
-- [📝 Logging y Debugging](#-logging-y-debugging)
-- [⚠️ Manejo de Errores](#️-manejo-de-errores)
+  - [🎯 Endpoints utilizados](#-endpoints-utilizados)
+  - [🔐 Autenticación](#-autenticación)
+  - [📄 Paginación](#-paginación)
+- [🗺️ Mapeo de metadatos](#-mapeo-de-metadatos)
+  - [📊 Metadatos de WooCommerce → Odoo](#-metadatos-de-woocommerce--odoo)
+  - [📏 Formato de dimensiones](#-formato-de-dimensiones)
+- [🖼️ Gestión de imágenes](#-gestión-de-imágenes)
+  - [📥 Importación](#-importación)
+  - [✅ Validación](#-validación)
+- [🎥 Gestión de videos](#-gestión-de-videos)
+  - [🎬 Campos de video en productos](#-campos-de-video-en-productos)
+  - [⚙️ Métodos de video](#-métodos-de-video)
+  - [🔄 Sincronización de videos](#-sincronización-de-videos)
+  - [✅ Verificación de videos en WooCommerce](#-verificación-de-videos-en-woocommerce)
+- [📝 Logging y debugging](#-logging-y-debugging)
+- [⚠️ Manejo de errores](#-manejo-de-errores)
 - [🎨 Vistas y UI](#-vistas-y-ui)
-- [🔒 Permisos y Seguridad](#-permisos-y-seguridad)
-- [⏰ Cron Jobs y Automatización](#-cron-jobs-y-automatización)
-- [👨‍💻 Configuración de Desarrollo](#-configuración-de-desarrollo)
+- [🔒 Permisos y seguridad](#-permisos-y-seguridad)
+- [⏰ Cron Jobs y automatización](#-cron-jobs-y-automatización)
+- [👨‍💻 Configuración de desarrollo](#-configuración-de-desarrollo)
 - [🧪 Testing y QA](#-testing-y-qa)
-- [🔮 Mejoras Futuras](#-mejoras-futuras)
+- [🔮 Mejoras futuras](#-mejoras-futuras)
+- [📄 Copyright y licencia](#-copyright-y-licencia)
 
 ---
 
-
-# WooCommerce Lego - Documentación Técnica
-
-**Versión del módulo:** 1.06082025  
-**Autores:** David Carreres Gómez aka "Byborax" y Juan Marcos Cobas Verdeguer aka "Teslol" 
-**Licencia:** LGPL-3  
-**Compatibilidad:** Odoo 16 Community  
-**Categoría:** eCommerce
-
-## 1. Descripción General
-
-WooCommerce Lego es un módulo de integración bidireccional entre WooCommerce (WordPress) y Odoo 16 Community que permite:
-
-- Sincronización de productos (con metadatos personalizados e imágenes)
-- Sincronización de pedidos de ventas y órdenes de entrega
-- Sincronización de clientes y direcciones de entrega
-- Gestión de stock en tiempo real
-- Dashboard de estadísticas y monitoreo
-
-## 2. Arquitectura del Módulo
-
-### 2.1 Estructura de Archivos
+## 🏗️ Arquitectura del módulo
+### 📁 Estructura de archivos
 
 ```
 woocommerce_lego/
@@ -114,7 +113,7 @@ woocommerce_lego/
     └── src/js/woocommerce_lego_kanban.js
 ```
 
-### 2.2 Dependencias
+### 🔗 Dependencias
 
 **Módulos Odoo requeridos:**
 - `base`
@@ -125,9 +124,8 @@ woocommerce_lego/
 **Librerías Python externas:**
 - `requests` (para conectar con WooCommerce API)
 
-## 3. Modelos de Datos
-
-### 3.1 WooCommerceLego (woocommerce.lego)
+## 🗄️ Modelos de datos
+### 🧩 WooCommerceLego (woocommerce.lego)
 
 **Modelo principal del conector**
 
@@ -193,7 +191,7 @@ warehouse_id = fields.Many2one('stock.warehouse', string="Almacén por Defecto")
 - Descarga automáticamente imágenes
 - Mapea metadatos específicos (edad, piezas, dimensiones, etc.)
 
-### 3.2 SaleOrder (Extensión)
+### 🛒 SaleOrder (extensión)
 
 **Extiende el modelo `sale.order` de Odoo**
 
@@ -225,7 +223,7 @@ location_dest_id = fields.Many2one("stock.location", string="Ubicación de Desti
 **`action_confirm()`**
 - Previene creación de órdenes de entrega duplicadas
 
-### 3.3 OrdenesEntregas (Extensión)
+### 📦 OrdenesEntregas (extensión)
 
 **Extiende el modelo `stock.picking` de Odoo**
 
@@ -235,7 +233,7 @@ woo_order_id = fields.Char(string='Número de Pedido', help="ID del pedido en Wo
 update_in_woo = fields.Boolean(string='Actualizar en WooCommerce', help="Indica si la orden de entrega debe actualizarse en WooCommerce")
 ```
 
-### 3.4 ResPartner (Extensión)
+### 👤 ResPartner (extensión)
 
 **Extiende el modelo `res.partner` de Odoo**
 
@@ -246,32 +244,30 @@ def _get_default_pricelist(self):
     return self.env['product.pricelist'].search([], limit=1).id or False
 ```
 
-## 4. Wizards
-
-### 4.1 ExportarProductosWizard
+## 🧙‍♂️ Wizards
+### 📤 ExportarProductosWizard
 
 **Modelo:** `exportar.productos.wizard`
 
 - Confirma exportación de productos a WooCommerce
 - Ejecuta `exportarProductosAWoocommerce()` del conector
 
-### 4.2 ImportarProductosWizard
+### 📥 ImportarProductosWizard
 
 **Modelo:** `importar.productos.wizard`
 
 - Confirma importación de productos desde WooCommerce
 - Ejecuta `importarProductosDesdeWoocommerce()` del conector
 
-### 4.3 SincronizarProductosWizard
+### 🔄 SincronizarProductosWizard
 
 **Modelo:** `sincronizar.productos.wizard`
 
 - Confirma sincronización bidireccional completa
 - Ejecuta sincronización de pedidos y productos secuencialmente
 
-## 5. API de WooCommerce
-
-### 5.1 Endpoints Utilizados
+## 🌐 API de WooCommerce
+### 🎯 Endpoints utilizados
 
 **Productos:**
 - `GET /wp-json/wc/v3/products` - Obtener productos
@@ -283,21 +279,20 @@ def _get_default_pricelist(self):
 - `GET /wp-json/wc/v3/orders` - Obtener pedidos
 - `PUT /wp-json/wc/v3/orders/{id}` - Actualizar pedido
 
-### 5.2 Autenticación
+### 🔐 Autenticación
 
 Utiliza autenticación HTTP básica con:
 - Consumer Key (`woo_key`)
 - Consumer Secret (`woo_secret`)
 
-### 5.3 Paginación
+### 📄 Paginación
 
 Implementa paginación automática con:
 - `per_page`: 100 elementos por página
 - `page`: Número de página incremental
 
-## 6. Mapeo de Metadatos
-
-### 6.1 Metadatos de WooCommerce a Odoo
+## 🗺️ Mapeo de metadatos
+### 📊 Metadatos de WooCommerce → Odoo
 
 | Metadato WooCommerce | Campo Odoo | Tipo |
 |---------------------|------------|------|
@@ -308,22 +303,21 @@ Implementa paginación automática con:
 | `responsable_de_productos_en_la_ue` | `advertencia` | Text |
 | `dimensiones` | `length`, `width`, `height`, `unidad` | Float/Char |
 
-### 6.2 Formato de Dimensiones
+### 📏 Formato de dimensiones
 
 Formato esperado: `"L x W x H cm"`
 - Ejemplo: `"32 x 16 x 24 cm"`
 - Se parsea automáticamente a campos individuales
 
-## 7. Gestión de Imágenes
-
-### 7.1 Importación
+## 🖼️ Gestión de imágenes
+### 📥 Importación
 
 - Descarga automática desde URLs de WooCommerce
 - Validación de formatos (JPEG, PNG)
 - Codificación base64 para almacenamiento en Odoo
 - Campo de destino: `image_1920`
 
-### 7.2 Validación
+### ✅ Validación
 
 ```python
 image_type = imghdr.what(None, h=image_bytes[:32])
@@ -331,8 +325,8 @@ if image_type in ['jpeg', 'png']:
     product_data['image_1920'] = base64.b64encode(image_bytes).decode('utf-8')
 ```
 
-## 8. Gestión de Videos
-### 8.1 Campos de Video en Productos
+## 🎥 Gestión de videos
+### 🎬 Campos de video en productos
 
 El módulo incluye soporte para videos mediante:
 
@@ -341,7 +335,7 @@ El módulo incluye soporte para videos mediante:
 # Se sincronizan videos mediante metadatos personalizados
 ```
 
-### 8.2 Métodos de Video
+### ⚙️ Métodos de video
 
 ```python
 def actualizarVideosSQL(self):
@@ -351,7 +345,7 @@ def update_woocommerce_videos(self):
     """Sincroniza videos con WooCommerce mediante metadatos"""
 ```
 
-### 8.3 Sincronización de Videos
+### 🔄 Sincronización de videos
 
 En el método exportarProductosAWoocommerce():
 
@@ -363,7 +357,7 @@ if hasattr(producto, 'actualizarVideosSQL') and hasattr(producto, 'update_woocom
 ```
 
 
-### 8.4 Verificación de Videos en WooCommerce
+### ✅ Verificación de videos en WooCommerce
 
 ```python
 # Verificación post-exportación
@@ -373,31 +367,29 @@ updated_video_keys = [meta['key'] for meta in updated_meta_data
 _logger.info(f"Claves de video y _video_ en WooCommerce después de exportar: {updated_video_keys}")
 ```
 
-## 9. Logging y Debugging
-
-### 9.1 Configuración de Logs
+## 📝 Logging y debugging
+### 📝 Configuración de Logs
 
 ```python
 import logging
 _logger = logging.getLogger(__name__)
 ```
 
-### 9.2 Niveles de Log Utilizados
+### 📝 Niveles de Log Utilizados
 
 - `_logger.info()`: Operaciones exitosas
 - `_logger.warning()`: Situaciones no críticas
 - `_logger.error()`: Errores que requieren atención
 
-### 9.3 Logging de Eventos Importantes
+### 📝 Logging de Eventos Importantes
 
 - Creación/actualización de pedidos
 - Sincronización de productos
 - Errores de conexión con WooCommerce
 - Discrepancias de stock
 
-## 10. Manejo de Errores
-
-### 10.1 Excepciones Personalizadas
+## ⚠️ Manejo de errores
+### ⚠️ Excepciones Personalizadas
 
 ```python
 from odoo.exceptions import ValidationError, UserError
@@ -411,7 +403,7 @@ if not warehouse or not warehouse.lot_stock_id:
     raise UserError("No se encontró un almacén o ubicación de stock válida.")
 ```
 
-### 10.2 Manejo de Errores HTTP
+### ⚠️ Manejo de Errores HTTP
 
 ```python
 try:
@@ -423,9 +415,8 @@ except requests.exceptions.RequestException as e:
     raise ValidationError(f"Error al conectar con WooCommerce: {str(e)}")
 ```
 
-## 11. Vistas y UI
-
-### 11.1 Vista Kanban Personalizada
+## 🎨 Vistas y UI
+### 🎨 Vista Kanban Personalizada
 
 **Archivo:** `woocommerce_lego_kanban.js`
 
@@ -433,7 +424,7 @@ except requests.exceptions.RequestException as e:
 - Notificaciones de estado
 - Integración con RPC calls
 
-### 11.2 Estilos CSS
+### 🎨 Estilos CSS
 
 **Archivo:** `kanban.css`
 
@@ -442,7 +433,7 @@ except requests.exceptions.RequestException as e:
 - Barras de progreso
 - Estados activo/inactivo
 
-### 11.3 Vistas XML
+### 🎨 Vistas XML
 
 - **Dashboard:** Vista principal con estadísticas
 - **Instancias:** Gestión de conectores
@@ -450,9 +441,8 @@ except requests.exceptions.RequestException as e:
 - **Órdenes de Entrega:** Vista extendida con identificadores WooCommerce
 - **Wizards:** Formularios de confirmación
 
-## 12. Permisos y Seguridad
-
-### 12.1 Archivo de Acceso
+## 🔒 Permisos y seguridad
+### 🔒 Archivo de Acceso
 
 **Archivo:** `ir.model.access.csv`
 
@@ -464,14 +454,13 @@ access_importar_productos_wizard,access_importar_productos_wizard,model_importar
 access_exportar_productos_wizard,access_exportar_productos_wizard,model_exportar_productos_wizard,,1,1,1,1
 ```
 
-### 12.2 Restricciones
+### 🔒 Restricciones
 
 - Campo `active` es de solo lectura y no se puede desmarcar
 - Validación mediante constraint `_check_active()`
 
-## 13. Cron Jobs y Automatización
-
-### 13.1 Recálculo de Productos
+## ⏰ Cron Jobs y automatización
+### ⏰ Recálculo de Productos
 
 ```python
 def cron_recompute_product_count(self):
@@ -480,7 +469,7 @@ def cron_recompute_product_count(self):
     _logger.info("Conteo de productos actualizado por cron.")
 ```
 
-### 13.2 Exportación Automática
+### ⏰ Exportación Automática
 
 ```python
 def exportarProductosCron(self):
@@ -490,22 +479,21 @@ def exportarProductosCron(self):
         registro.exportarProductosAWoocommerce()
 ```
 
-## 14. Configuración de Desarrollo
-
-### 14.1 Instalación de Dependencias
+## 👨‍💻 Configuración de desarrollo
+### 👨‍💻 Instalación de Dependencias
 
 ```bash
 pip install requests
 ```
 
-### 14.2 Configuración de WooCommerce
+### 👨‍💻 Configuración de WooCommerce
 
 1. Instalar plugin WooCommerce en WordPress
 2. Generar claves API en WooCommerce > Settings > Advanced > REST API
 3. Configurar permisos: Read/Write
 4. Obtener Consumer Key y Consumer Secret
 
-### 14.3 Variables de Entorno
+### 👨‍💻 Variables de Entorno
 
 Configurar en el conector de Odoo:
 - URL de la tienda (incluir protocolo https://)
@@ -514,9 +502,8 @@ Configurar en el conector de Odoo:
 - Almacén por defecto
 - Dirección de entrega por defecto (opcional)
 
-## 15. Testing y QA
-
-### 15.1 Casos de Prueba Recomendados
+## 🧪 Testing y QA
+### 🧪 Casos de Prueba Recomendados
 
 1. **Conexión API:**
    - Validar credenciales correctas
@@ -540,7 +527,7 @@ Configurar en el conector de Odoo:
    - URLs inválidas
    - Formatos no soportados
 
-### 15.2 Logs de Debug
+### 🧪 Logs de Debug
 
 Activar logging en Odoo para ver información detallada:
 ```python
@@ -548,9 +535,8 @@ Activar logging en Odoo para ver información detallada:
 # Revisar logs en /var/log/odoo/odoo.log
 ```
 
-## 16. Mejoras Futuras
-
-### 16.1 Funcionalidades Pendientes
+## 🔮 Mejoras futuras
+### 🔮 Funcionalidades Pendientes
 
 - Sincronización de categorías de productos
 - Manejo de variantes de productos
@@ -558,7 +544,7 @@ Activar logging en Odoo para ver información detallada:
 - Reportes avanzados de sincronización
 - Webhooks para sincronización en tiempo real
 
-### 16.2 Optimizaciones
+### 🔮   Optimizaciones
 
 - Cache de productos para evitar llamadas API repetitivas
 - Sincronización incremental basada en fechas de modificación
@@ -568,3 +554,23 @@ Activar logging en Odoo para ver información detallada:
 ---
 
 **Nota:** Esta documentación está basada en la versión 1.06082025 del módulo. Para versiones futuras, consultar el changelog y actualizaciones correspondientes.
+
+## 📄 Copyright y licencia
+
+<div align="center">
+
+### 🔒 Software propietario
+
+© 2025 David Carreres Gómez “Byborax” & Juan Marcos Cobas Verdeguer “Teslol”.  
+**Todos los derechos reservados.**
+
+🚫 Se prohíbe la copia, distribución, modificación, uso comercial o cualquier otro uso no autorizado de este documento y del módulo **WooCommerce Lego**, salvo autorización expresa y por escrito de los autores.
+
+Uso restringido exclusivamente a la entidad licenciada.
+
+---
+
+🏗️ Construido con: Odoo 16 Community | WooCommerce REST API | Python 3.8+  
+📅 Última actualización: agosto 2025
+
+</div>
