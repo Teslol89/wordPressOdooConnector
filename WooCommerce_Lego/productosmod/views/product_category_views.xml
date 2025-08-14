@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extender la vista de formulario de product.category -->
+    <record id="view_product_category_form_inherit_custom_category" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.custom.product</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="woocommerce_categorias" string="Integración WooCommerce">
+                    <field name="woocommerce_id" string="ID Categoría WooCommerce" required="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

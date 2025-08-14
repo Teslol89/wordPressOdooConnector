@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Tree para Lista de Precios Personalizada -->
+    <record id="view_product_custom_price_line_tree" model="ir.ui.view">
+        <field name="name">product.custom.price.line.tree</field>
+        <field name="model">product.custom.price.line</field>
+        <field name="arch" type="xml">
+            <tree string="Lista de Precios Personalizada">
+                <field name="tarifa"/>
+                <field name="precio"/>
+                <field name="descuento"/>
+                <field name="regla"/>
+                <field name="calculo"/>
+                <field name="basado_en"/>
+                <field name="applied_product_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista Form para Lista de Precios Personalizada -->
+    <record id="view_product_custom_price_line_form" model="ir.ui.view">
+        <field name="name">product.custom.price.line.form</field>
+        <field name="model">product.custom.price.line</field>
+        <field name="arch" type="xml">
+            <form string="Lista de Precios Personalizada" edit="false">
+                <sheet>
+                    <group>
+                        <field name="tarifa"/>
+                        <field name="precio"/>
+                        <field name="descuento"/>
+                        <field name="regla"/>
+                        <field name="calculo"/>
+                        <field name="basado_en"/>
+                        <field name="applied_product_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción para abrir la lista de precios personalizada en una ventana -->
+    <record id="action_product_custom_price_line" model="ir.actions.act_window">
+        <field name="name">Lista de Precios Personalizada</field>
+        <field name="res_model">product.custom.price.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Haga clic en <strong>Crear</strong> para agregar una nueva línea de lista de precios.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menú para acceder a la ventana de Lista de Precios Personalizada -->
+    <menuitem id="menu_product_custom_price_root" name="Precios Personalizados" sequence="10"/>
+    <menuitem id="menu_product_custom_price_line" name="Lista de Precios" parent="menu_product_custom_price_root" action="action_product_custom_price_line" sequence="10"/>
+</odoo>

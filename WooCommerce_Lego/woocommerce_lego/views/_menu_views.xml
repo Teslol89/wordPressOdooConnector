@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Menú Raíz -->
+    <menuitem id="menu_woocommerce_lego_root"
+        name="WooCommerce Lego"
+        sequence="5" />
+
+    <!-- Menú para la vista DASHBOARD -->
+    <menuitem id="menu_woocommerce_lego_dashboard"
+        name="Dashboard"
+        parent="woocommerce_lego.menu_woocommerce_lego_root"
+        action="woocommerce_lego.action_woocommerce_lego_dashboard"
+        sequence="10" />
+
+    <!-- Menú para la Vista INSTANCIAS -->
+    <menuitem id="menu_woocommerce_lego_instancias"
+        name="Instancias"
+        parent="woocommerce_lego.menu_woocommerce_lego_root"
+        action="woocommerce_lego.action_woocommerce_lego_tree"
+        sequence="15" />
+
+    <!-- Menú para la Vista de VENTAS -->
+    <menuitem id="menu_woocommerce_lego_ventas"
+        name="Ventas"
+        parent="woocommerce_lego.menu_woocommerce_lego_root"
+        sequence="20" />
+
+    <!-- Submenú para VENTAS -->
+    <!-- PEDIDOS -->
+    <menuitem id="menu_woocommerce_lego_pedidos"
+        name="Pedidos"
+        parent="woocommerce_lego.menu_woocommerce_lego_ventas"
+        action="woocommerce_lego.action_woocommerce_lego_pedidos"
+        sequence="21" />
+
+    <!-- ENTREGAS -->
+    <menuitem id="menu_woocommerce_lego_entregas"
+        name="Órdenes de entrega"
+        parent="woocommerce_lego.menu_woocommerce_lego_ventas"
+        action="woocommerce_lego.action_woocommerce_lego_entregas"
+        sequence="22" />
+</odoo>

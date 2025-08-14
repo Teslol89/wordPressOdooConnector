@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_product_pricelist_form_ventas_mod" model="ir.ui.view">
+        <field name="name">product.pricelist.form.ventas_mod</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view" />
+        <field name="priority" eval="20" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='pricelist_availability']" position="attributes">
+                <attribute name="string">Disponibilidad Personalizada</attribute>
+            </xpath>
+            <xpath expr="//group[@name='pricelist_availability']" position="inside">
+                <field name="amazon_pricelist" string="Lista de Precios para Amazon"
+                    widget="boolean_toggle" />
+            </xpath>
+            <xpath expr="//field[@name='country_group_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='pricelist_discounts']" position="attributes">
+                <attribute name="string">Descuentos Personalizados</attribute>
+                <attribute name="groups" />
+            </xpath>
+            <xpath expr="//field[@name='item_ids']" position="replace">
+                <field name="item_ids">
+                    <tree>
+                        <field name="display_name" string="Aplicar en" />
+                        <field name="min_quantity" />
+                        <field name="display_price" string="Precio" />
+                        <field name="date_start" />
+                        <field name="date_end" />
+                    </tree>
+                    <form string="Crear Regla de Precio">
+                        <group string="CÁLCULO DEL PRECIO">
+                            <group name="columna_completa" colspan="4">
+                                <field name="compute_price" widget="radio"
+                                    options="{'vertical': true}" />
+                                <field name="fixed_price" string="Precio fijo"
+                                    attrs="{'invisible': [('compute_price', '!=', 'fixed')]}"
+                                    force_save="1" />
+                                <field name="percent_price" string="Descuento (%)"
+                                    attrs="{'invisible': [('compute_price', '!=', 'percentage')]}"
+                                    force_save="1" />
+                            </group>
+                            <group name="columna_izq">
+                                <field name="base" string="Basado en"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')], 'required': [('compute_price', '=', 'formula')]}"
+                                    force_save="1" />
+                                <field name="base_pricelist_id" string="Otra tarifa"
+                                    attrs="{'invisible': [('base', '!=', 'base_pricelist_id')], 'required': [('base', '=', 'base_pricelist_id')]}"
+                                    force_save="1" />
+                                <field name="percent_price" string="Descuento (%)" widget="float"
+                                    options="{'digits': [16, 2]}"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}"
+                                    force_save="1" />
+                                <field name="price_surcharge" string="Tarifa extra" widget="float"
+                                    options="{'currency_field': 'currency_id'}"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}"
+                                    force_save="1" />
+                                <field name="price_round" string="Método de redondeo" widget="float"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}"
+                                    force_save="1" />
+                                <field name="price_min_margin" string="Márgenes (mínimo)"
+                                    widget="float"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}"
+                                    force_save="1" />
+                                <field name="price_max_margin" string="Márgenes (máximo)"
+                                    widget="float"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}"
+                                    force_save="1" />
+                            </group>
+                            <group name="columna_der">
+                                <div
+                                    style="display: flex; flex-direction: column; background-color: #d4edda; color: #155724; padding: 10px; border-radius: 5px; width: fit-content;"
+                                    attrs="{'invisible': [('compute_price', '!=', 'formula')]}">
+                                    <div
+                                        style="display: inline-flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; margin-bottom: 5px;">
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'list_price')]}">Precio
+                                            de venta con un </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'standard_price')]}">Coste
+                                            con un </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'base_pricelist_id')]}">Otra
+                                            tarifa con un </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'pricelist')]}">Otra
+                                            lista de precios con un </span>
+                                        <field name="percent_price" widget="float"
+                                            options="{'precision': 2}" readonly="1"
+                                            style="display: inline-block; width: auto; margin-right: 5px; white-space: nowrap;" />
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;">%
+                                            de descuento y </span>
+                                        <field name="price_surcharge" widget="monetary"
+                                            options="{'currency_field': 'currency_id'}" readonly="1"
+                                            style="display: inline-block; width: auto; margin-right: 5px; white-space: nowrap;" />
+                                        <span class="o_form_label"
+                                            style="display: inline-block; white-space: nowrap;">tarifa
+                                            extra.</span>
+                                    </div>
+                                    <div
+                                        style="display: inline-flex; align-items: center; flex-wrap: nowrap; white-space: nowrap;">
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'list_price')]}">Ejemplo:
+                                            Precio de venta * (1 - </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'standard_price')]}">Ejemplo:
+                                            Coste * (1 - </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'base_pricelist_id')]}">Ejemplo:
+                                            Otra tarifa * (1 - </span>
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;"
+                                            attrs="{'invisible': [('base', '!=', 'pricelist')]}">Ejemplo:
+                                            Tarifa de referencia * (1 - </span>
+                                        <field name="percent_price" widget="float"
+                                            options="{'precision': 2}" readonly="1"
+                                            style="display: inline-block; width: auto; margin-right: 25px; white-space: nowrap;" />
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;">%)
+                                            + </span>
+                                        <field name="price_surcharge" widget="monetary"
+                                            options="{'currency_field': 'currency_id'}" readonly="1"
+                                            style="display: inline-block; width: auto; margin-right: 5px; white-space: nowrap;" />
+                                        <span class="o_form_label"
+                                            style="display: inline-block; margin-right: 5px; white-space: nowrap;">
+                                            = </span>
+                                        <field name="computed_sale_price" widget="monetary"
+                                            options="{'currency_field': 'currency_id'}" readonly="1"
+                                            style="display: inline-block; width: auto; white-space: nowrap;" />
+                                    </div>
+                                </div>
+                            </group>
+                        </group>
+                        <group string="CONDICIONES">
+                            <field name="company_id" invisible="1" />
+                            <field name="applied_on" widget="radio" options="{'vertical': true}"
+                                string="Aplicar sobre" />
+                            <field name="categ_id" string="Categoría de producto"
+                                attrs="{'invisible': [('applied_on', '!=', '2_product_category')], 'required': [('applied_on', '=', '2_product_category')]}"
+                                force_save="1" />
+                            <field name="product_tmpl_id" string="Producto"
+                                attrs="{'invisible': [('applied_on', '!=', '1_product')], 'required': [('applied_on', '=', '1_product')]}"
+                                force_save="1" />
+                            <field name="product_id" string="Variante de producto"
+                                attrs="{'invisible': [('applied_on', '!=', '0_product_variant')], 'required': [('applied_on', '=', '0_product_variant')]}"
+                                force_save="1" />
+                            <field name="min_quantity" string="Cantidad mín." force_save="1" />
+                            <field name="date_start" string="Validez (inicio)" force_save="1" />
+                            <field name="date_end" string="Validez (fin)" force_save="1" />
+                            <field name="currency_id" string="Moneda" readonly="1" />
+                        </group>
+                        <group string="DEBUG" invisible="1">
+                            <field name="pricelist_id" invisible="1" />
+                            <field name="percent_price_debug" string="Descuento (%) Debug"
+                                widget="float" invisible="1" force_save="1" />
+                            <field name="price_surcharge_debug" string="Tarifa extra Debug"
+                                widget="monetary" options="{'currency_field': 'currency_id'}"
+                                invisible="1" force_save="1" />
+                        </group>
+                    </form>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_template_form_custom_price_lines" model="ir.ui.view">
+        <field name="name">product.template.form_custom_price_lines</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="priority" eval="50" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='list_prices']" position="replace">
+                <page name="list_prices" string="Lista de Precios">
+                    <field name="custom_price_line_ids"
+                        options="{'no_create': True, 'no_delete': True}">
+                        <tree create="false" delete="false">
+                            <field name="tarifa" modifiers="{'required': true}" />
+                            <field name="precio" />
+                            <field name="descuento" />
+                            <field name="regla" />
+                            <field name="calculo" modifiers="{'required': true}" />
+                            <field name="basado_en" />
+                            <field name="applied_product_id" />
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

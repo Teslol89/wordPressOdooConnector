@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- VISTA DEL WIZARD PARA SINCRONIZAR PRODUCTOS -->
+  <record id="view_sincronizar_productos_wizard_form" model="ir.ui.view">
+    <field name="name">sincronizar.productos.wizard.form</field>
+    <field name="model">sincronizar.productos.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Confirmar Sincronización de Productos">
+        <group>
+          <field name="message"/>
+        </group>
+        <footer>
+          <button name="confirmarSincronizacion" type="object" string="Confirmar" class="oe_highlight"/>
+          <button special="cancel" string="Cancelar" class="oe_link"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- VISTA DEL WIZARD PARA IMPORTAR PRODUCTOS -->
+  <record id="view_importar_productos_wizard_form" model="ir.ui.view">
+    <field name="name">importar.productos.wizard.form</field>
+    <field name="model">importar.productos.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Confirmar Importación de Productos">
+        <group>
+          <field name="woocommerce_lego_id" options="{'no_create': True, 'no_open': True}"/>
+          <field name="message" readonly="1"/>
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Confirmar" class="oe_highlight"/>
+          <button special="cancel" string="Cancelar" class="oe_link"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- VISTA DEL WIZARD PARA EXPORTAR PRODUCTOS -->
+  <record id="view_exportar_productos_wizard_form" model="ir.ui.view">
+    <field name="name">exportar.productos.wizard.form</field>
+    <field name="model">exportar.productos.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Confirmar Exportación de Productos">
+        <group>
+          <field name="message" readonly="1"/>
+        </group>
+        <footer>
+          <button name="confirmarExportacion" type="object" string="Confirmar" class="oe_highlight"/>
+          <button special="cancel" string="Cancelar" class="oe_link"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

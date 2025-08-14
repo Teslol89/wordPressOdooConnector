@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PRESUPUESTOS -->
+    <!-- Modificar la vista de árbol de Presupuestos -->
+    <record id="view_quotation_tree_inherit_ventas_mod" model="ir.ui.view">
+        <field name="name">sale.order.quotation.tree.inherit.ventas_mod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree" />
+        <field name="priority" eval="100" />
+        <field name="arch" type="xml">
+            <!-- Mantener el campo name, pero su valor será woo_order_id gracias al modelo -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Número de Pedido</attribute>
+            </xpath>
+            <!-- Añadir partner_shipping_id después de partner_id -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="partner_shipping_id" optional="show" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Modificar la vista de búsqueda de Presupuestos -->
+    <record id="view_sales_order_filter_inherit_ventas_mod" model="ir.ui.view">
+        <field name="name">sale.order.filter.inherit.ventas_mod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter" />
+        <field name="priority" eval="200" />
+        <field name="arch" type="xml">
+            <!-- Añadir filtro para agrupar por team_id -->
+            <xpath expr="//search" position="inside">
+                <filter string="Presupuestos por Equipo" name="presupuestos_by_team"
+                    domain="[('state', 'in', ['draft', 'sent'])]"
+                    context="{'group_by': 'team_id'}" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Modificar la acción estándar de Presupuestos -->
+    <record id="sale.action_quotations" model="ir.actions.act_window">
+        <field name="name">Presupuestos</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form,kanban,calendar,pivot,graph</field>
+        <field name="view_id" ref="view_quotation_tree_inherit_ventas_mod" />
+        <field name="search_view_id" ref="view_sales_order_filter_inherit_ventas_mod" />
+        <field name="domain">[('state', 'in', ['draft', 'sent', 'sale', 'done', 'cancel'])]</field>
+        <field name="context">{'search_default_presupuestos_by_team': 1,
+            'search_default_my_quotations': 0, 'search_default_my_quotation': 0}</field>
+    </record>
+
+    <!-- Actualizar el elemento de menú Presupuestos -->
+    <record id="sale.menu_sale_quotations" model="ir.ui.menu">
+        <field name="action" ref="sale.action_quotations" />
+    </record>
+
+    <!-- PEDIDOS -->
+    <!-- Modificar la vista de árbol de Pedidos -->
+    <record id="view_order_tree_inherit_ventas_mod" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.ventas_mod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree" />
+        <field name="priority" eval="100" />
+        <field name="arch" type="xml">
+            <!-- Mantener el campo name, pero su valor será woo_order_id gracias al modelo -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Número de Pedido</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

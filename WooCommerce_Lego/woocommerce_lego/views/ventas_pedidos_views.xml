@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- VISTA TREE PARA PEDIDOS -->
+    <record id="view_woocommerce_lego_pedidos_tree" model="ir.ui.view">
+        <field name="name">woocommerce.lego.pedidos.tree</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <tree string="Pedidos WooCommerce">
+                <field name="woo_order_id" />
+                <field name="woo_status" widget="badge" />
+                <field name="date_order" widget="date" />
+                <field name="partner_id" widget="many2one" readonly="1"
+                    options="{'no_open': True, 'no_quick_create': True, 'no_create_edit': True}" />
+                <field name="partner_shipping_id" widget="many2one" string="Dirección de Entrega"
+                    options="{'no_open': True, 'no_quick_create': True, 'no_create_edit': True}"
+                    readonly="1" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="activity_ids" widget="list_activity" />
+                <field name="amount_total" />
+                <field name="invoice_status" widget="badge"
+                    decoration-muted="invoice_status in ('no', 'to invoice')"
+                    decoration-success="invoice_status=='invoiced'"
+                    decoration-info="invoice_status=='upselling'" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- VISTA SEARCH PARA PEDIDOS -->
+    <record id="view_woocommerce_lego_pedidos_search" model="ir.ui.view">
+        <field name="name">woocommerce.lego.pedidos.search</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Pedidos WooCommerce">
+                <field name="woo_order_id" />
+                <field name="woo_status" />
+                <field name="client_order_ref" />
+                <field name="origin" />
+                <field name="partner_id" string="Cliente" />
+                <field name="partner_shipping_id" string="Dirección de Entrega" />
+                <filter string="Pedidos de WooCommerce" name="woo_orders"
+                    domain="[('woo_order_id', '!=', False)]" />
+                <filter string="Presupuestos por Equipo" name="presupuestos_by_team"
+                    domain="[('state', '=', 'draft'), ('woo_order_id', '!=', False)]"
+                    context="{'group_by': 'team_id'}" />
+            </search>
+        </field>
+    </record>
+
+    <!-- VISTA FORM PARA PEDIDOS (HEREDADA) -->
+    <record id="view_woocommerce_lego_pedidos_form" model="ir.ui.view">
+        <field name="name">woocommerce.lego.pedidos.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="priority" eval="150" />
+        <field name="arch" type="xml">
+            <!-- Insertamos pricelist_id justo antes de payment_term_id -->
+            <xpath expr="//field[@name='payment_term_id']" position="before">
+                <field name="pricelist_id" readonly="1" force_save="1" invisible="0"
+                    string="Lista de precios" options="{'no_open': True}" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ACCIÓN PARA LA VISTA DE PEDIDOS -->
+    <record id="action_woocommerce_lego_pedidos" model="ir.actions.act_window">
+        <field name="name">Pedidos WooCommerce</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_woocommerce_lego_pedidos_tree" />
+        <field name="search_view_id" ref="view_woocommerce_lego_pedidos_search" />
+        <field name="domain">[('woo_order_id', '!=', False)]</field>
+        <field name="context">{'search_default_presupuestos_by_team': 1}</field>
+        <field name="view_ids"
+            eval="[(5, 0, 0),
+                   (0, 0, {'view_mode': 'tree', 'view_id': ref('view_woocommerce_lego_pedidos_tree')}),
+                   (0, 0, {'view_mode': 'form', 'view_id': ref('view_woocommerce_lego_pedidos_form')})]" />
+    </record>
+</odoo>
