@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_template_manager,access.product.template,model_product_template,base.group_user,1,1,1,1
+access_product_attribute_variant_line,access.product.attribute.variant.line,model_product_attribute_variant_line,base.group_user,1,1,1,1
+access_product_custom_price_line,access.product.custom.price.line,model_product_custom_price_line,base.group_user,1,1,1,1
+access_product_video_line_admin,access.product.video.line.admin,model_product_video_line,base.group_system,1,1,1,1
+access_product_video_line_user,access.product.video.line.user,model_product_video_line,base.group_user,1,1,1,1

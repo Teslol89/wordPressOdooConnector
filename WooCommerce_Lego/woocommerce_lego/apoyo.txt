@@ -1,0 +1,108 @@
+#------------------------------- Clases CSS comunes en Odoo -------------------------------------#
+Aquí se explican algunas clases clave que Odoo usa en su interfaz.
+NOTA: Hay más clases, se requiere investigarlas.
+
+#------------------------------- Para ventanas emergentes (modales) -----------------------------#
+.o_dialog_container → Contenedor principal del modal.
+
+.modal → Clase estándar de Bootstrap para los modales.
+
+.modal-content → Cuerpo del modal.
+
+.o_wizard_small → Hace que el modal sea más pequeño.
+
+.o_wizard_medium → Modal de tamaño medio.
+
+.o_wizard_large → Modal más grande.
+
+#-------------------------------- Para formularios y botones ------------------------------------#
+.o_form_view → Aplica estilos a los formularios.
+
+.o_form_sheet → Estilo del contenido dentro de un formulario.
+
+.o_form_button → Botones dentro de los formularios.
+
+.btn-primary → Botón de acción principal (azul por defecto).
+
+.btn-secondary → Botón de acción secundaria (gris).
+
+#-------------------------------- Para listas (tree view) --------------------------------------#
+.o_list_view → Contenedor de una vista tipo lista.
+
+.o_list_table → Tabla dentro de una vista lista.
+
+.o_list_record → Filas individuales de la tabla.
+#-----------------------------------------------------------------------------------------------#
+
+#---------------------------Para poder automatizar los tareas "cron"----------------------------#
+1. Abrir regedit en windows.
+2. Buscar la carpeta de odo:
+-   Equipo\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\odoo-server-16.0
+3.Dentro de "ImagePath" añadir --worders=2 a la ruta:
+-   C:\Program Files\Odoo 16.0.20250313\nssm\win64\nssm.exe --workers=2 (ejemplo)
+4. Ya funcionan las automatizaciones.
+
+
+#---------------------------Tipos de Vistas para acciones de modelo------------------------------#
+
+ir.actions.act_window: Es el que se utiliza para abrir vistas asociadas a un modelo específico. En este registro, además se indica mediante el campo res_model cuál es el modelo con el que se trabajará (en tu ejemplo, woocommerce.lego), y mediante view_mode se especifica el orden y tipo de vistas (por ejemplo, árbol, formulario, kanban, etc.) que se mostrarán al usuario.
+
+ir.actions.client: Este modelo se usa cuando se desea ejecutar lógica o comportamientos personalizados en el lado del cliente (por ejemplo, una acción que invoque un comportamiento en JavaScript).
+
+ir.actions.server: Se utiliza para programar acciones en el servidor, como llamadas a métodos de Python en respuesta a ciertos eventos o condiciones, lo que permite automatizar procesos sin interacción directa del usuario.
+
+ir.actions.act_url: Está diseñado para redirigir o abrir URLs externas, lo que es útil cuando necesitas vincular Odoo con otros sistemas o recursos web.
+
+ir.actions.report: Este modelo se encarga de generar informes, por lo general en PDF u otros formatos, basados en plantillas QWeb y datos extraídos del sistema.
+
+
+
+
+
+Campo WooCommerce	Descripción	Origen en Odoo (product.template)	Ejemplo en producto_data
+type	Tipo de producto (simple, variable, etc.)	type (personalizado si tienes variantes)	'type': 'simple'
+sale_price	Precio en oferta	Campo personalizado (ej. sale_price)	'sale_price': str(producto.sale_price or '')
+categories	Categorías del producto	categ_id o campo personalizado	'categories': [{'id': producto.categ_id.woocommerce_id}]
+tags	Etiquetas del producto	Campo personalizado (ej. tag_ids)	'tags': [{'id': tag.woocommerce_id} for tag in producto.tag_ids]
+weight	Peso del producto	weight	'weight': str(producto.weight or 0)
+dimensions	Dimensiones (largo, ancho, alto)	length, width, height (personalizados)	'dimensions': {'length': str(producto.length), 'width': str(producto.width), 'height': str(producto.height)}
+short_description	Descripción corta	description_sale	'short_description': producto.description_sale or ''
+attributes	Atributos para productos variables	attribute_line_ids	'attributes': [{'id': attr.woocommerce_id, 'options': [val.name]} for attr, val in producto.attribute_line_ids]
+meta_data	Datos personalizados	Campo personalizado (ej. meta_data)	'meta_data': [{'key': 'custom_key', 'value': producto.meta_data}]
+stock_status	Estado del inventario (instock, outofstock)	qty_available	'stock_status': 'instock' if producto.qty_available > 0 else 'outofstock'
+
+woocommerce_lego/
+├── __init__.py                     # Inicialización principal
+├── __manifest__.py                 # Manifiesto del módulo
+├── models/
+│   ├── __init__.py                # Inicialización de modelos
+│   ├── woocommerce_lego.py        # Modelo principal
+│   ├── sale_order.py              # Extensión de pedidos
+│   ├── res_partner.py             # Extensión de socios
+│   └── ordenes_entregas.py        # Extensión de entregas
+├── wizard/
+│   ├── __init__.py                # Inicialización de wizards
+│   ├── sincronizarProductos.py    # Wizard sincronización
+│   ├── importarProductos.py       # Wizard importación
+│   └── exportarProductos.py       # Wizard exportación
+├── views/
+│   ├── dashboard_views.xml        # Vistas dashboard
+│   ├── instancias_views.xml       # Vistas instancias
+│   ├── wizards_views.xml          # Vistas wizards
+│   ├── ventas_pedidos_views.xml   # Vistas pedidos
+│   ├── ventas_entregas_views.xml  # Vistas entregas
+│   ├── ventasCompras_res_partner_views.xml # Vistas socios
+│   └── _menu_views.xml            # Estructura de menús
+├── security/
+│   └── ir.model.access.csv        # Permisos de acceso
+├── data/
+│   └── data.xml                   # Datos iniciales
+└── static/
+    ├── src/
+    │   ├── js/
+    │   │   └── woocommerce_lego_kanban.js # JavaScript kanban
+    │   └── css/
+    │       └── kanban.css         # Estilos kanban
+    └── img/
+        └── icons/
+            └── lego.png           # Icono del módulo

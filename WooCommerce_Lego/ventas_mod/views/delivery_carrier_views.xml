@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista heredada para el formulario de delivery.carrier -->
+        <record id="view_delivery_carrier_form_inherit_envios" model="ir.ui.view">
+            <field name="name">delivery.carrier.form.inherit.envios</field>
+            <field name="model">delivery.carrier</field>
+            <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/group" position="inside">
+                    <group string="Configuración de Envíos">
+                        <group string="Información General">
+                            <field name="metododeEnvio" colspan="2" class="metodo_envio_grande"/>
+                            <field name="proveedor"/>
+                            <field name="estado"/>
+                            <field name="amazoncarrier"/>
+                            <field name="amazoncarrierMethod"/>
+                            <field name="servicelevel"/>
+                            <field name="fbm"/>
+                            <field name="envioproducto" widget="many2one" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Configuración Adicional">
+                            <field name="margentarifa"/>
+                            <field name="free"/>
+                            <field name="carrierRelated" widget="many2one" options="{'no_create': True}"/>
+                            <field name="ontimeShipping"/>
+                            <field name="tpv"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Separador para Envíos y Logística -->
+        <menuitem
+            id="menu_pedidos_de_venta_section"
+            name="Pedidos de venta"
+            parent="sale.menu_sale_config"
+            sequence="10"
+            groups="sales_team.group_sale_manager,base.group_user" />
+
+        <!-- Submenú Métodos de Envío -->
+        <menuitem
+            id="menu_envios_paquetes_config"
+            name="Métodos de Envío"
+            parent="menu_pedidos_de_venta_section"
+            action="delivery.action_delivery_carrier_form"
+            sequence="1"
+            groups="sales_team.group_sale_manager,base.group_user" />
+
+        <!-- Submenú Categorías -->
+        <menuitem
+            id="menu_categorias_config"
+            name="Categorías"
+            parent="menu_pedidos_de_venta_section"
+            action="sales_team.sales_team_crm_tag_action"
+            sequence="2"
+            groups="sales_team.group_sale_manager,base.group_user"/>
+
+        <!-- Separador para Productos -->
+        <menuitem
+            id="menu_productos_section"
+            name="Productos"
+            parent="sale.menu_sale_config"
+            sequence="15"
+            groups="sales_team.group_sale_manager,base.group_user" />
+
+        <!-- Submenú eCommerce Category -->
+        <menuitem
+            id="menu_ecommerce_category_config"
+            name="eCommerce Category"
+            parent="menu_productos_section"
+            action="website_sale.product_public_category_action"
+            sequence="1"
+            groups="sales_team.group_sale_manager,base.group_user" />
+
+        <!-- Submenú Atributos Category -->
+        <menuitem
+            id="menu_atributos_config"
+            name="Atributos"
+            parent="menu_productos_section"
+            action="product.attribute_action"
+            sequence="2"
+            groups="sales_team.group_sale_manager,base.group_user" />
+    </data>
+</odoo>

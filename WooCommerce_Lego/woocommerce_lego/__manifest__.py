@@ -1,0 +1,32 @@
+{
+    "name": "WooCommerce LEGO",
+    "version": "1.06082025",
+    "description": "Módulo para conectar WooCommerce con Odoo, permitiendo la sincronización de productos, pedidos, clientes, etc.",
+    "summary": "Integración entre WooCommerce y Odoo para una gestión eficiente de eCommerce.",
+    "author": "David Carreres y Juan Marcos Verdeguer",
+    "website": "",
+    "license": "LGPL-3",
+    "category": "eCommerce",
+    "depends": ["base", "sale", "stock", "account"],
+    "external_dependencies": {"python": ["requests"]},
+    "data": [
+        "security/ir.model.access.csv",
+        "views/wizards_views.xml",
+        "views/ventas_pedidos_views.xml",
+        "views/ventas_entregas_views.xml",
+        "views/dashboard_views.xml",
+        "views/instancias_views.xml",
+        "views/ventasCompras_res_partner_views.xml",
+        "views/_menu_views.xml",
+        "data/data.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "woocommerce_lego/static/src/css/kanban.css",
+            "woocommerce_lego/static/src/js/woocommerce_lego_kanban.js",
+        ],
+    },
+    "auto_install": False,
+    "application": True,
+    "icon": "woocommerce_lego/static/img/icons/lego.png",
+}

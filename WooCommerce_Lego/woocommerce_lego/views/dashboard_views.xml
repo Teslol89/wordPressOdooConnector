@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- KANBAN -->
+  <record id="view_woocommerce_lego_kanban" model="ir.ui.view">
+    <field name="name">woocommerce.lego.kanban</field>
+    <field name="model">woocommerce.lego</field>
+    <field name="arch" type="xml">
+      <kanban string="WooCommerce Lego Dashboard" create="false" class="o_kanban_lego">
+        <link rel="stylesheet" href="/path/to/static/css/woocommerce_lego_kanban.css" />
+        <field name="name" />
+        <field name="description" />
+        <field name="active" />
+        <field name="date" />
+        <field name="woo_url" />
+        <field name="total_products" />
+        <field name="synced_products" />
+        <field name="failed_products" />
+        <templates>
+          <t t-name="kanban-box">
+            <div
+              t-att-class="'oe_kanban_card o_kanban_lego_card ' + (record.active.value ? 'o_active' : 'o_inactive')"
+              style="margin: 8px; padding: 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s;"
+              t-att-style="record.active.value ? 'background-color: #f0fff4; border-left: 4px solid #28a745;' : 'background-color: #fff5f5; border-left: 4px solid #dc3545;'">
+              <!-- Menú desplegable -->
+              <div style="position: absolute; top: 8px; right: 8px; z-index: 100;">
+                <div class="dropdown">
+                  <a href="#" class="btn btn-sm woocommerce-lego-btn dropdown-toggle"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                    style="font-size: 18px; color: #343a40; font-weight: bold;">
+                    <i class="fa fa-ellipsis-v"></i>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-right"
+                    style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <a class="dropdown-item oe_kanban_action lego_action" data-type="action"
+                      data-name="woocommerce_lego.action_sincronizar_productos_wizard"
+                      style="color: #212529; padding: 8px 16px; font-size: 14px; transition: background-color 0.2s;"
+                      onmouseover="this.style.backgroundColor='#f8f9fa';"
+                      onmouseout="this.style.backgroundColor='transparent';">Sincronizar Productos</a>
+                    <a class="dropdown-item oe_kanban_action lego_action" data-type="action"
+                      data-name="woocommerce_lego.action_exportar_productos_wizard"
+                      style="color: #212529; padding: 8px 16px; font-size: 14px; transition: background-color 0.2s;"
+                      onmouseover="this.style.backgroundColor='#f8f9fa';"
+                      onmouseout="this.style.backgroundColor='transparent';">Exportar Productos</a>
+                    <a class="dropdown-item oe_kanban_action lego_action" data-type="action"
+                      data-name="woocommerce_lego.action_importar_productos_wizard"
+                      style="color: #212529; padding: 8px 16px; font-size: 14px; transition: background-color 0.2s;"
+                      onmouseover="this.style.backgroundColor='#f8f9fa';"
+                      onmouseout="this.style.backgroundColor='transparent';">Importar Productos</a>
+                  </div>
+                </div>
+              </div>
+              <!-- Contenido de la tarjeta -->
+              <div class="oe_kanban_content" style="padding: 12px;">
+                <h3 style="color: #343a40; font-size: 18px; margin-bottom: 8px;">
+                  <t t-esc="record.name.value" />
+                </h3>
+                <p style="color: #6c757d; font-size: 14px; margin-bottom: 8px;">
+                  <strong>Descripción: </strong>
+                  <t t-esc="record.description.value or 'Sin descripción'" />
+                </p>
+                <p style="font-size: 14px; margin-bottom: 8px;">
+                  <strong>Activo: </strong>
+                  <t t-if="record.active.value">
+                    <span style="color: #28a745;"><i class="fa fa-check-circle"></i> Sí</span>
+                  </t>
+                  <t t-if="!record.active.value">
+                    <span style="color: #dc3545;"><i class="fa fa-times-circle"></i> No</span>
+                  </t>
+                </p>
+                <p style="color: #6c757d; font-size: 14px; margin-bottom: 8px;">
+                  <strong>Fecha: </strong>
+                  <t t-esc="record.date.value" />
+                </p>
+                <p style="color: #6c757d; font-size: 14px; margin-bottom: 8px;">
+                  <strong>URL Tienda: </strong>
+                  <a t-att-href="record.woo_url.value" target="_blank"
+                    t-att-title="record.woo_url.value or 'Sin URL'"
+                    style="color: #007bff; text-decoration: none;"
+                    onmouseover="this.style.textDecoration='underline';"
+                    onmouseout="this.style.textDecoration='none';">
+                    <t t-esc="record.woo_url.value or 'Sin URL'" />
+                  </a>
+                </p>
+                <!-- Barras de progreso verticales -->
+                <div
+                  style="display: flex; justify-content: space-between; margin-top: 12px; height: 160px;">
+                  <!-- Total de productos -->
+                  <div style="flex: 1; text-align: center;">
+                    <div
+                      style="background-color: #e9ecef; border-radius: 6px; width: 30px; height: 150px; position: relative; overflow: hidden; transform: rotate(180deg); margin: 0 auto;">
+                      <div
+                        t-att-style="'height: ' + (record.total_products.value ? (record.total_products.value / 100 * 100) : 0) + '%; width: 100%; background: linear-gradient(180deg, #007bff, #00c4b4); animation: fillBar 1s ease-in-out forwards; --progress-height: ' + (record.total_products.value ? (record.total_products.value / 100 * 100) : 0) + '%;'"
+                        t-att-title="'Total de productos: ' + record.total_products.value"
+                        class="progress-bar">
+                        <span
+                          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(180deg); color: #000000; font-size: 12px; font-weight: bold;">
+                          <t t-esc="record.total_products.value" />
+                        </span>
+                      </div>
+                    </div>
+                    <small
+                      style="color: #6c757d; font-size: 12px; display: block; margin-top: 4px; text-align: center;">
+                      📦Total</small>
+                  </div>
+                  <!-- Productos sincronizados -->
+                  <div style="flex: 1; text-align: center;">
+                    <div
+                      style="background-color: #e9ecef; border-radius: 6px; width: 30px; height: 150px; position: relative; overflow: hidden; transform: rotate(180deg); margin: 0 auto;">
+                      <div
+                        t-att-style="'height: ' + (record.total_products.value ? (record.synced_products.value / record.total_products.value * 100) : 0) + '%; width: 100%; background: linear-gradient(180deg, #28a745, #90EE90); animation: fillBar 1s ease-in-out forwards; --progress-height: ' + (record.total_products.value ? (record.synced_products.value / record.total_products.value * 100) : 0) + '%;'"
+                        t-att-title="'Productos sincronizados: ' + record.synced_products.value"
+                        class="progress-bar">
+                        <span
+                          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(180deg); color: #000000; font-size: 12px; font-weight: bold;">
+                          <t t-esc="record.synced_products.value" />
+                        </span>
+                      </div>
+                    </div>
+                    <small
+                      style="color: #6c757d; font-size: 12px; display: block; margin-top: 4px; text-align: center;">
+                      ✔️Sincronizados</small>
+                  </div>
+                  <!-- Productos fallidos -->
+                  <div style="flex: 1; text-align: center;">
+                    <div
+                      style="background-color: #e9ecef; border-radius: 6px; width: 30px; height: 150px; position: relative; overflow: hidden; transform: rotate(180deg); margin: 0 auto;">
+                      <div
+                        t-att-style="'height: ' + (record.total_products.value ? (record.failed_products.value / record.total_products.value * 100) : 0) + '%; width: 100%; background: linear-gradient(180deg, #dc3545, #FF6B6B); animation: fillBar 1s ease-in-out forwards; --progress-height: ' + (record.total_products.value ? (record.failed_products.value / record.total_products.value * 100) : 0) + '%;'"
+                        t-att-title="'Productos fallidos: ' + record.failed_products.value"
+                        class="progress-bar">
+                        <span
+                          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(180deg); color: #000000; font-size: 12px; font-weight: bold;">
+                          <t t-esc="record.failed_products.value" />
+                        </span>
+                      </div>
+                    </div>
+                    <small
+                      style="color: #6c757d; font-size: 12px; display: block; margin-top: 4px; text-align: center;">
+                      ❌Fallidos </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <!-- ACCIÓN PARA EL DASHBOARD -->
+  <record id="action_woocommerce_lego_dashboard" model="ir.actions.act_window">
+    <field name="name">WooCommerce Lego Dashboard</field>
+    <field name="res_model">woocommerce.lego</field>
+    <field name="view_mode">kanban</field>
+    <field name="view_id" ref="view_woocommerce_lego_kanban" />
+    <field name="context">{}</field>
+  </record>
+
+  <!-- ACCIÓN PARA EL WIZARD DE SINCRONIZAR PRODUCTOS -->
+  <record id="action_sincronizar_productos_wizard" model="ir.actions.act_window">
+    <field name="name">Sincronizar Productos</field>
+    <field name="res_model">sincronizar.productos.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_sincronizar_productos_wizard_form" />
+    <field name="target">new</field>
+    <field name="context">{'default_woocommerce_lego_id': active_id if active_id else False}</field>
+  </record>
+
+  <!-- ACCIÓN PARA EL WIZARD DE IMPORTAR PRODUCTOS -->
+  <record id="action_importar_productos_wizard" model="ir.actions.act_window">
+    <field name="name">Importar Productos</field>
+    <field name="res_model">importar.productos.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_importar_productos_wizard_form" />
+    <field name="target">new</field>
+    <field name="context">{'default_woocommerce_lego_id': active_id if active_id else False}</field>
+  </record>
+
+  <!-- ACCIÓN PARA EL WIZARD DE EXPORTAR PRODUCTOS -->
+  <record id="action_exportar_productos_wizard" model="ir.actions.act_window">
+    <field name="name">Exportar Productos</field>
+    <field name="res_model">exportar.productos.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_exportar_productos_wizard_form" />
+    <field name="target">new</field>
+    <field name="context">{'default_woocommerce_lego_id': active_id if active_id else False}</field>
+  </record>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- ==================== -->
+    <!-- 1) Vista Árbol Base -->
+    <!-- ==================== -->
+    <record id="product_pricing_rule_tree_view" model="ir.ui.view">
+      <field name="name">product.pricing.rule.tree</field>
+      <field name="model">product.pricing.rule</field>
+      <field name="arch" type="xml">
+        <tree string="Reglas de Precio">
+          <field name="calculation_type"/>
+          <field name="fixed_price" attrs="{'column_invisible': [('calculation_type','!=','fixed')]}"/>
+          <field name="discount_percentage" attrs="{'column_invisible': [('calculation_type','!=','discount')]}"/>
+          <field name="apply_on"/>
+          <field name="product_category_id" attrs="{'column_invisible': [('apply_on','!=','category')]}"/>
+          <field name="product_tmpl_id" attrs="{'column_invisible': [('apply_on','not in',['product','on_variant'])]}"/>
+          <field name="product_id" attrs="{'column_invisible': [('apply_on','!=','on_variant')]}"/>
+          <field name="min_quantity"/>
+          <field name="valid_from"/>
+          <field name="valid_to"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- ==================== -->
+    <!-- 2) Vista Formulario -->
+    <!-- ==================== -->
+    <record id="product_pricing_rule_form_view" model="ir.ui.view">
+      <field name="name">product.pricing.rule.form</field>
+      <field name="model">product.pricing.rule</field>
+      <field name="arch" type="xml">
+        <form string="Regla de Precio para Producto">
+          <sheet>
+            <!-- Tipo de Cálculo -->
+            <group>
+              <field name="calculation_type" widget="radio" options="{'vertical': true}"/>
+            </group>
+
+            <!-- Precio Fijo -->
+            <group attrs="{'invisible':[('calculation_type','!=','fixed')]}">
+              <field name="fixed_price"/>
+            </group>
+
+            <!-- Descuento -->
+            <group attrs="{'invisible':[('calculation_type','!=','discount')]}">
+              <field name="discount_percentage"/>
+            </group>
+
+            <!-- Fórmula -->
+            <group attrs="{'invisible':[('calculation_type','!=','formula')]}">
+              <field name="formulabasado" string="Basado en"/>
+              <field name="otratarifa" attrs="{'invisible':[('formulabasado','!=','tarifa')]}"/>
+              <field name="fdescuento" string="Descuento (%)"/>
+              <field name="ftarifaextra" string="Tarifa Extra"/>
+              <field name="fmetodoredondeo" string="Método de Redondeo"/>
+              <field name="fmargenesuperior" string="Margen Superior"/>
+              <field name="fmargenesinferior" string="Margen Inferior"/>
+            </group>
+
+            <!-- Condiciones -->
+            <group name="condiciones">
+              <field name="sobre" widget="radio" options="{'vertical': true}"/>
+              <field name="cantidadmin"/>
+              <field name="validez"/>
+              <field name="categoria" attrs="{'invisible':[('sobre','!=','categorias')]}"/>
+              <field name="producto" attrs="{'invisible':[('sobre','!=','producto')]}"/>
+              <field name="variante_producto" attrs="{'invisible':[('sobre','!=','variante')]}"/>
+            </group>
+            <field name="moneda" string="Moneda"/>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- ==================== -->
+    <!-- 3) Acción -->
+    <!-- ==================== -->
+    <record id="product_pricing_rule_action" model="ir.actions.act_window">
+      <field name="name">Pricelist Item</field>
+      <field name="res_model">product.pricing.rule</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+          Crear nueva regla de Productos
+        </p>
+      </field>
+    </record>
+
+    <!-- ============================================ -->
+    <!-- 4) Herencia: reemplaza SOLO la vista árbol -->
+    <!-- ============================================ -->
+    <record id="view_product_pricing_rule_tree_custom" model="ir.ui.view">
+      <field name="name">product.pricing.rule.tree.custom</field>
+      <field name="model">product.pricing.rule</field>
+      <field name="inherit_id" ref="ventas_mod.product_pricing_rule_tree_view"/>
+      <field name="arch" type="xml">
+        <xpath expr="//tree" position="replace">
+          <tree string="Reglas de Precio" create="true">
+            <!-- Ocultamos para poder aplicar attrs -->
+            <field name="calculation_type" invisible="1"/>
+
+            <!-- 1) Tarifa -->
+            <field name="otratarifa" string="Tarifa"/>
+
+            <!-- 2) Aplicado en -->
+            <field name="apply_on" string="Aplicado en"/>
+
+            <!-- 3) Precio -->
+            <field name="fixed_price" string="Precio" attrs="{'invisible':[('calculation_type','!=','fixed')]}"/>
+
+            <!-- 4) Cantidad mínima -->
+            <field name="min_quantity" string="Cant Mínima"/>
+          </tree>
+        </xpath>
+      </field>
+    </record>
+  </data>
+</odoo>

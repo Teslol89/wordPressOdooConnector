@@ -1,0 +1,61 @@
+
+/* Estilo para el botón de menú desplegable en hover, específico para la vista Kanban */
+.oe_kanban_card .woocommerce-lego-btn.dropdown-toggle:hover {
+    background-color: #ECECEC !important;
+    color: #212529 !important;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Estilo para los ítems del menú desplegable en hover, específico para la vista Kanban */
+.oe_kanban_card .woocommerce-lego-dropdown-item:hover {
+    background-color: #ECECEC !important;
+    color: #212529 !important;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Estilo base para el botón para mantener consistencia con btn-light */
+.oe_kanban_card .woocommerce-lego-btn {
+    background-color: #f8f9fa; /* Fondo claro como btn-light */
+    border: 1px solid #dee2e6; /* Borde similar a btn-light */
+    padding: 2px 6px; /* Ajuste para que coincida con btn-sm */
+}
+
+/* Estilo base para los ítems del menú para mantener consistencia con dropdown-item */
+.oe_kanban_card .woocommerce-lego-dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    clear: both;
+    font-weight: 400;
+    color: #212529;
+    text-align: inherit;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+}
+
+/* Estilo para las barras de progreso verticales */
+.o_kanban_lego .o_kanban_lego_card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.o_active {
+  background-color: #f0fff4 !important;
+}
+
+.o_inactive {
+  background-color: #fff5f5 !important;
+}
+
+.progress-bar {
+  transition: height 0.5s ease-in-out;
+}
+
+@keyframes fillBar {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: var(--progress-height, 0%);
+  }
+}

@@ -1,0 +1,1 @@
+Necesario instalar primero todos los módulos (que son modificaciones de los originales) y por último instalar el de woocommerce_lego.

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_woocommerce_lego,access_woocommerce_lego,model_woocommerce_lego,,1,1,1,1
+access_sincronizar_productos_wizard,access_sincronizar_productos_wizard,model_sincronizar_productos_wizard,,1,1,1,1
+access_importar_productos_wizard,access_importar_productos_wizard,model_importar_productos_wizard,,1,1,1,1
+access_exportar_productos_wizard,access_exportar_productos_wizard,model_exportar_productos_wizard,,1,1,1,1
